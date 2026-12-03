@@ -37,6 +37,8 @@ const PAGES = {
   // Host (kámoš) má dočasné heslo z WRITING_HOST_HESLO (jen při buildu, nikde se neukládá), platí do `until` včetně; bez odkazu do lobby.
   c1writing: { src: "zdroje/c1-writing.html", out: `${SCHULE}/c1-writing/index.html`, noBack: true, guest: { env: "WRITING_HOST_HESLO", until: "2026-11-28" } },
   fotoopacko:{ src: "zdroje/foto-opacko.html", skeleton: true, out: `${SCHULE}/fotografie/opacko/index.html`, back: "← Škola" },
+  // Maturita 2027: plán, test, kartičky, témata FT a DMG, četba a rozbory 16 děl (zdroj v projektu GRILL ME)
+  matura:    { src: `${P}/GRILL ME/maturita-studium.html`, out: `${SCHULE}/matura/index.html`, back: "← Škola" },
 };
 const ITER = 300000;
 
@@ -86,6 +88,8 @@ async function open_(pw){
 }
 const e_=document.getElementById("e");
 f.onsubmit=e=>{e.preventDefault();e_.textContent="";open_(p.value).catch(()=>e_.textContent="Špatné heslo")};
+// Náhled v rozcestníku skola.shotbylaro.eu: iframe z jiné domény nevidí uložené heslo, tak mu ho rozcestník pošle (jen z této domény)
+addEventListener("message",e=>{if(e.origin==="https://skola.shotbylaro.eu"&&e.data&&typeof e.data.heslo==="string")open_(e.data.heslo).catch(()=>{})});
 try{const s=localStorage.getItem("heslo");if(s)open_(s).catch(()=>localStorage.removeItem("heslo"))}catch(_){}
 </script></body></html>
 `;
